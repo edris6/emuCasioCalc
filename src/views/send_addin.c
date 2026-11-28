@@ -435,6 +435,7 @@ static bool run_command(const char *const *argv, char *output, size_t cap)
     return code == 0;
 }
 
+#ifndef __APPLE__
 /* The device mounted at dir, from /proc/mounts (Linux). */
 static bool mount_device(const char *dir, char *dev, size_t cap)
 {
@@ -467,6 +468,7 @@ static bool mount_device(const char *dir, char *dev, size_t cap)
     fclose(f);
     return found;
 }
+#endif
 
 /* Ejects the drive mounted at dir, so the cable can be unplugged and the
  * calculator leaves USB mode. Returns false with why in reason. */

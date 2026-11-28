@@ -29,6 +29,7 @@ bool desktop_export_icon(const char *path, int size)
 
 #ifndef _WIN32
 
+#ifndef __APPLE__
 /* mkdir -p */
 static bool make_dirs(const char *path)
 {
@@ -44,6 +45,7 @@ static bool make_dirs(const char *path)
     }
     return mkdir(p, 0755) == 0 || errno == EEXIST;
 }
+#endif
 
 bool desktop_install(const char *run)
 {

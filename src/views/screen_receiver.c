@@ -60,6 +60,10 @@ static uint16_t panel[PANEL_WIDTH * PANEL_HEIGHT];
 static char note[300];           /* for the menu bar: waiting, connected... */
 static char ended_why[600];      /* why the thread gave up, for the window */
 static bool was_paused;
+
+/* The calculator's side, from here to the window's: Linux only so far. */
+#ifdef __linux__
+
 static Uint32 wake_event;        /* pushed with each frame, to wake the window */
 static unsigned frames;          /* in this connection */
 static char told[sizeof note];   /* the last note, not repeated */
@@ -265,8 +269,6 @@ static Parsed parse_fxlink(const uint8_t *s, size_t n, size_t *len)
 /*---------------------------------------------------------------------------
  * USB (Linux)
  *-------------------------------------------------------------------------*/
-
-#ifdef __linux__
 
 typedef enum { LINK_NONE, LINK_OHP, LINK_FXLINK } Link;
 

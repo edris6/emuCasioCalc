@@ -85,7 +85,7 @@ static const struct {
 static int loaded[SETTING_COUNT];
 static bool has[SETTING_COUNT];
 static int start[SETTING_COUNT];
-static char folder[1024];
+static char folder[HOST_PATH_MAX];
 static char device_id[2 * 8 + 1]; /* hex, "" if none */
 
 /* The emulator's per-user folder (SDL's "pref" folder): settings and the
@@ -131,7 +131,7 @@ static bool settings_path(char *path, size_t cap)
 
 bool platform_load_settings(void)
 {
-    char path[1024], line[1200];
+    char path[1024], line[HOST_PATH_MAX + 32]; /* "folder=" and a path */
     if (!settings_path(path, sizeof path))
         return false;
     FILE *f = host_fopen(path, "r");
