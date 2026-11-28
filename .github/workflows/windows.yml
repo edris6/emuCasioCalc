@@ -18,7 +18,7 @@ jobs:
       SDL_VERSION: "3.4.20"
       SDL_SHA256: "1ec3009655ee37b1f73e52b3b120acc5afd8abaf9532f3303b1bf1dfe91b5969"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Get SDL3
         shell: pwsh
@@ -64,7 +64,7 @@ jobs:
           Copy-Item assets\fonts\LICENSE-*.txt dist\licences
           Copy-Item (Join-Path $env:CMAKE_PREFIX_PATH "LICENSE.txt") dist\licences\LICENSE-SDL3.txt
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: emuCasioCalc-windows-x64
           path: dist
@@ -77,7 +77,7 @@ jobs:
       run:
         shell: msys2 {0}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: msys2/setup-msys2@v2
         with:
@@ -119,7 +119,7 @@ jobs:
           cp assets/fonts/LICENSE-*.txt dist/licences/
           cp -r /ucrt64/share/licenses/SDL3 /ucrt64/share/licenses/libiconv dist/licences/
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: emuCasioCalc-windows-x64-mingw
           path: dist
