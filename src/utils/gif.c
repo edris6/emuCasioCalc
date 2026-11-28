@@ -94,7 +94,9 @@ static int sort_axis;
 
 static int by_axis(const void *a, const void *b)
 {
-    return component(((const Color *)a)->c, sort_axis) - component(((const Color *)b)->c, sort_axis);
+    int ca = ((const Color *)a)->c, cb = ((const Color *)b)->c;
+    int d = component(ca, sort_axis) - component(cb, sort_axis);
+    return d ? d : ca - cb;
 }
 
 static Box make_box(const Color *colors, int start, int end)
