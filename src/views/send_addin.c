@@ -69,7 +69,7 @@ static bool ask(const char *title, const char *text)
     return shown && pressed == 1;
 }
 
-static void tell(SDL_MessageBoxFlags kind, const char *title, const char *text)
+static void show_message(SDL_MessageBoxFlags kind, const char *title, const char *text)
 {
     LOG("%s: %s", title, text);
     SDL_ShowSimpleMessageBox(kind, title, text, view_window);
@@ -138,7 +138,7 @@ static void send_to(const char *dir)
     HostStat src_st, dst_st = {0};
     if (!host_stat(view_app_path, &src_st)) {
         snprintf(text, sizeof text, "Can't read %s: %s", view_app_path, strerror(errno));
-        tell(SDL_MESSAGEBOX_ERROR, "Copy failed", text);
+        show_message(SDL_MESSAGEBOX_ERROR, "Copy failed", text);
         return;
     }
     LOG("source is %lld bytes", (long long)src_st.size);
@@ -156,7 +156,7 @@ static void send_to(const char *dir)
         if (src_st.size > (exists ? dst_st.size : 0) && avail < need) {
             snprintf(text, sizeof text, "Not enough room on the calculator: %s needs %lld bytes, %llu are free.",
                      base, (long long)src_st.size, avail);
-            tell(SDL_MESSAGEBOX_ERROR, "Copy failed", text);
+            show_message(SDL_MESSAGEBOX_ERROR, "Copy failed", text);
             return;
         }
     }
@@ -164,12 +164,12 @@ static void send_to(const char *dir)
     view_redraw();
     char err[5000];
     if (!send_copy_file(view_app_path, dst, err, sizeof err)) {
-        tell(SDL_MESSAGEBOX_ERROR, "Copy failed", err);
+        show_message(SDL_MESSAGEBOX_ERROR, "Copy failed", err);
         return;
     }
     if (!calculator) { /* a folder chosen anyway: nothing to eject */
         snprintf(text, sizeof text, "%s was copied to %s.", base, dir);
-        tell(SDL_MESSAGEBOX_INFORMATION, "Add-in copied", text);
+        show_message(SDL_MESSAGEBOX_INFORMATION, "Add-in copied", text);
         view_flash_status("Add-in copied");
         return;
     }
@@ -182,14 +182,14 @@ static void send_to(const char *dir)
                  "You can unplug the cable; the calculator updates its storage, then the add-in "
                  "appears in the main menu.",
                  base);
-        tell(SDL_MESSAGEBOX_INFORMATION, "Add-in copied", text);
+        show_message(SDL_MESSAGEBOX_INFORMATION, "Add-in copied", text);
         view_flash_status("Add-in copied, calculator ejected");
     } else {
         snprintf(text, sizeof text,
                  "%s was copied to the calculator (%s), but the drive could not be ejected:\n%s\n\n"
                  "Eject it from the file manager before unplugging the cable.",
                  base, dir, reason);
-        tell(SDL_MESSAGEBOX_WARNING, "Add-in copied", text);
+        show_message(SDL_MESSAGEBOX_WARNING, "Add-in copied", text);
         view_flash_status("Add-in copied; eject the calculator before unplugging");
     }
 }

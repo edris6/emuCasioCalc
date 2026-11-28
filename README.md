@@ -109,14 +109,14 @@ ctest --test-dir build --output-on-failure
 ./build/emucasiocalc.exe some-addin.g3a
 ```
 
-The build makes two programs, with `SDL3.dll` copied beside them:
+The build makes two programs, with `SDL3.dll` copied beside them (and, with
+MSYS2, the DLLs that one needs):
 `emucasiocalc.exe` for the command line, and `emucasiocalcw.exe`, the same
 without a console window, for shortcuts and Explorer's *Open with*. Without a
 console, what would be printed goes to
 `%APPDATA%\emuCasioCalc\emucasiocalc.log`.
 `emucasiocalc.exe --install-desktop` adds the emulator to the Start menu.
-To copy it elsewhere, take the `.exe` files and `SDL3.dll` together (a
-MinGW build run outside MSYS2 may also need MinGW's own DLLs).
+To copy it elsewhere, take the `.exe` and `.dll` files together.
 
 In the commands below, write `build\RelWithDebInfo\emucasiocalc.exe` (Visual
 Studio) for `./build/emucasiocalc`, and quote lists of keys in PowerShell:

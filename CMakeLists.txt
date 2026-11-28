@@ -134,6 +134,13 @@ if(WIN32)
       COMMAND ${CMAKE_COMMAND} -E
         "$<IF:$<BOOL:$<TARGET_RUNTIME_DLLS:${exe}>>,copy_if_different;$<TARGET_RUNTIME_DLLS:${exe}>;$<TARGET_FILE_DIR:${exe}>,true>"
       COMMAND_EXPAND_LISTS)
+    if(MINGW) # and the toolchain's DLLs those use
+      get_filename_component(toolchain_bin "${CMAKE_C_COMPILER}" DIRECTORY)
+      add_custom_command(TARGET ${exe} POST_BUILD
+        COMMAND ${CMAKE_COMMAND} "-DPROGRAM=$<TARGET_FILE:${exe}>" "-DTOOLCHAIN_BIN=${toolchain_bin}"
+                "-DOBJDUMP=${CMAKE_OBJDUMP}" -P ${CMAKE_SOURCE_DIR}/cmake/copy_toolchain_dlls.cmake
+        VERBATIM)
+    endif()
   endforeach()
 endif()
 

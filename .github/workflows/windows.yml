@@ -99,3 +99,28 @@ jobs:
 
       - name: Test
         run: ctest --test-dir build --output-on-failure
+
+      # Without MSYS2 on the PATH, as when started from Explorer: every DLL
+      # needed has to be beside the program.
+      - name: Run outside MSYS2
+        shell: pwsh
+        run: |
+          $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot"
+          Set-Location build
+          $p = Start-Process -Wait -PassThru .\emucasiocalc.exe -ArgumentList "--headless", "--keys", "EXE,EXIT", "hello.g3a" -RedirectStandardOutput outside.log
+          Get-Content outside.log
+          if ($p.ExitCode -ne 0) { throw "exited with $($p.ExitCode)" }
+
+      - name: Collect the programs
+        run: |
+          mkdir -p dist/licences
+          cp build/*.exe build/*.dll LICENSE README.md dist/
+          rm dist/test_*.exe
+          cp assets/fonts/LICENSE-*.txt dist/licences/
+          cp -r /ucrt64/share/licenses/SDL3 /ucrt64/share/licenses/libiconv dist/licences/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: emuCasioCalc-windows-x64-mingw
+          path: dist
+          if-no-files-found: error
